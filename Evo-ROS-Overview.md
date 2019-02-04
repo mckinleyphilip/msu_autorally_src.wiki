@@ -5,7 +5,7 @@ job. Lastly, the simulation manager is responsible for running and monitoring th
 
 An important feature of ROS is that code from a simulated system can be directly inserted into a physical robot. Therefore, compared to many evolutionary robotics platforms, Evo-ROS enables evolutionary search to be applied to state-of-the-art robots and full-sized autonomous vehicles. To address the execution time needed for multiple high-fidelity simulations, Evo-ROS provides an interface to parallelize jobs across multiple (physical or virtual) machines.
 
-[[https://github.com/gsimon2/msu_autorally_src/blob/master/evo_ros_workflow.PNG|alt=evo_ros_workflow]]
+[[https://github.com/gsimon2/msu_autorally_src/blob/master/diagrams/evo_ros_workflow.PNG|alt=evo_ros_workflow]]
 
 A more detailed timing sequence diagram of the Evo-ROS workflow can be seen below.
-[[https://github.com/gsimon2/msu_autorally_src/blob/master/evo_ros2_workflow.PNG|alt=evo_ros2_workflow]]
+[[https://github.com/gsimon2/msu_autorally_src/blob/master/diagrams/evo_ros2_workflow.PNG|alt=evo_ros2_workflow]]

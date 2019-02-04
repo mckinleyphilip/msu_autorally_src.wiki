@@ -11,6 +11,7 @@
     sudo apt-get install libgl1-mesa-dev-lts-trusty
 
 **# Note that ROS indigo installs Gazebo 2 by default. If this is okay skip the upgrade to Gazebo 7 section**
+
     sudo apt-get install ros-indigo-desktop-full
     apt-cache search ros-indigo
     sudo rosdep init
@@ -20,12 +21,14 @@
     sudo apt-get install python-rosinstall
     
 **# Gazebo 7 Upgrade**
+
     sudo apt-get remove gazebo2
    	# run script at: "https://github.com/gsimon2/msu_autorally_src/blob/master/msu_autorally/gazebo7_install.sh"
 
     sudo apt-get install ros-indigo-gazebo7-ros-pkgs ros-indigo-gazebo7-ros-control
    
 **# Make Catkin workspace and clone Github repo**
+
     mkdir -p ~/autorally_catkin_ws/src
     cd autorally_catkin_ws/
     catkin_make
@@ -34,6 +37,7 @@
     sudo mv msu_autorally_src/ src/
   
 **# Install GTSam**
+
     sudo apt-get install unzip
     unzip src/gtborg-gtsam-f538d1dc7bdd.zip -d ~/
     cd ../gtborg-gtsam-f538d1dc7bdd/
@@ -43,17 +47,21 @@
     sudo make install
 
 **# Install Autorally ROS Dependencies. This may fail to install ros-indigo-hector-gazebo package, but the source for these packages are included in this repo and can be built using catkin_make**
+
     cd ~/autorally_catkin_ws/
     rosdep install --from-path src --ignore-src -y -r
 
     
 **# build repos**
+
     catkin_make
     
 **# Add sourcing the directories to bashrc**
+
     echo "source ~/autorally_catkin_ws/devel/setup.sh" >> ~/.bashrc
     echo "source ~/autorally_catkin_ws/src/autorally/autorally_util/setupEnvLocal.sh" >> ~/.bashrc
     source ~/.bashrc
     
 **# Install python dependencies**
+
     apt-get install python-zmq

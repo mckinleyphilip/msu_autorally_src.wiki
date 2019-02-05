@@ -28,7 +28,7 @@ Note that if the environment was activated successfully, you should see the name
 ### Starting a DEAP EA ###
 To start a DEAP implemented EA, navigate to the location of the EA. On the SENS desktop it is the following directory:
 
-```~/msu_autorally_src/msu_autorally/evo_ros2/src/EAs/DEAP_EA_Speed_PID_Tuning.py```
+```~/msu_autorally_src/msu_autorally/evo_ros2/src/EAs/```
 
 Before actually running the script, I advise that you open and check to ensure that it is configured properly. Configurable variables to check at are: 
 - experiment name 
@@ -41,7 +41,7 @@ Before actually running the script, I advise that you open and check to ensure t
 - socket timeout value
 - email address that notifications are being sent to
 
-These are all define in the class DEAP_EA.__init__() function.
+These are all defined in the class DEAP_EA.__init__() function.
 
 There are a number of other EA parameters that can be easily adjusted in the DEAP_EA.__set_up_EA__() function.
 
@@ -52,16 +52,40 @@ To start the EA, simply use python to run it:
 ```python DEAP_EA_Speed_PID_Tuning.py ```
 [[https://github.com/gsimon2/msu_autorally_src/blob/master/diagrams/ea_running.png|alt=ea_running]]
 
-The python script will print off the IP address and port numbers being used then pause. This pause is to allow you to check these values and set up the Evo-ROS workers. To do so, follow the instructions in the start Evo-ROS workers section.
+The python script will print off the IP address and port numbers being used then pause. This pause is to allow you to check these values and set up the Evo-ROS workers. To do so, follow the instructions in the starting Evo-ROS workers section. After the Evo-ROS workers are running, simply press enter to start the experiment.
 
 ### Starting Enki ###
 
-## Starting Evo-ROS Workers ##
 
-### Tmux Commands ###
+
+## Starting Evo-ROS Workers ##
+Starting each Evo-ROS worker is achieved by running the "evo_ros2.launch" launch file. If your machine is configured proper to run the ROS environment defined above, this can be accomplished with the following command:
+
+```roslaunch evo_ros2 evo_ros2.launch```
+
+If Evo-ROS launch correctly your terminal should appear similar to below.
+[[https://github.com/gsimon2/msu_autorally_src/blob/master/diagrams/evo_ros_instance.png|alt=evo_ros_instance]]
+
+It is good practice to double check the connecting IP address and port numbers at this time. If these look correct, then the Evo-ROS worker/instance is running and ready to accept individual's genomes from either Enki or an EA. You can now hit enter on the front-end script.
+
+
+### Utilizing Tmux ###
+Since it is common to have many instances of Evo-ROS workers connected to a single front-end, it is often helpful to either write scripts to manage them or use a terminal multiplexer, such as Tmux. This repo contains a yaml file compatible with Tmuxp (a simple add-on to Tmux), that is configured to start Evo-ROS instances across many VMs.
+
+If you are working on the MSU SENS Desktop use the following steps to start all of the Evo-ROS workers. If you are working in a different environment, the "start_evo_ros.yaml" file will have to be edited slight to reflect your environment setup.
+
+First navigate to the tmux directory within the repo:
+
+```~/msu_autorally_src/msu_autorally/tmux```
+
 To start the Evo-ROS instances on the VMs use the following command:
 
 ```tmuxp load start_evo_ros.yaml```
+
+You should see the terminal load for a few seconds then split into multiple panes, similar to below.
+[[https://github.com/gsimon2/msu_autorally_src/blob/master/diagrams/tmux_screenshot.png|alt=tmux_screenshot]]
+
+The Tmux script simply runs the launch file descriped above on each of the VMs specified in the "start_evo_ros.yaml" file. Once it can be seen that each Evo-ROS instance is in state 0, the front-end can be allowed to send out individual's genomes.
 
 To kill the session once finished detach the tmux session (ctrl-b then d) and use the following command:
 

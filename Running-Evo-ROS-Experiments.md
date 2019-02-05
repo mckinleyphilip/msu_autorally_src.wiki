@@ -11,13 +11,49 @@ The list of required packages are listed respectively in the following files:
 
 I recommend installing these environments in separate virtual environments, using something like Anaconda.
 
-## Starting the front end, EA or Enki ##
+## Starting the Front-End, EA or Enki ##
+### Activating the Virtual Environment ###
 To start the front end algorithm, whether using an EA or Enki, you must activate the virtual environment. On the SENS desktop these environments are pre-configured. Use the following commands to activate the virtual environment:
 
 For a DEAP EA:
 ```source activate front-end```
+[[https://github.com/gsimon2/msu_autorally_src/blob/master/diagrams/front_end_active.png|alt=front_end_active]]
 
 For Enki:
 ```source activate enki```
+[[https://github.com/gsimon2/msu_autorally_src/blob/master/diagrams/enki_active.png|alt=enki_active]]
+
+Note that if the environment was activated successfully, you should see the name of the environment preceding your username on the command line.
+
+### Starting a DEAP EA ###
+To start a DEAP implemented EA, navigate to the location of the EA. On the SENS desktop it is the following directory:
+
+```~/msu_autorally_src/msu_autorally/evo_ros2/src/EAs/DEAP_EA_Speed_PID_Tuning.py```
+
+Before actually running the script, I advise that you open and check to ensure that it is configured properly. Configurable variables to check at are: 
+- experiment name 
+- IP address
+- genome size
+- tournament size
+- population size
+- number of generations
+- number of desired duplicate runs
+- socket timeout value
+- email address that notifications are being sent to
+
+These are all define in the class DEAP_EA.__init__() function.
+
+There are a number of other EA parameters that can be easily adjusted in the DEAP_EA.__set_up_EA__() function.
+
+The mutation and crossover rate are set in the DEAP_EA.__run__() function.
+
+To start the EA, simply use python to run it:
+
+```python DEAP_EA_Speed_PID_Tuning.py ```
+[[https://github.com/gsimon2/msu_autorally_src/blob/master/diagrams/ea_running.png|alt=ea_running]]
+
+The python script will print off the IP address and port numbers being used then pause. This pause is to allow you to check these values and set up the Evo-ROS workers. To do so, follow the instructions in the start Evo-ROS workers section.
+
+### Starting Enki ###
 
 

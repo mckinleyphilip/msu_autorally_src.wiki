@@ -56,4 +56,27 @@ The python script will print off the IP address and port numbers being used then
 
 ### Starting Enki ###
 
+## Starting Evo-ROS Workers ##
+
+### Tmux Commands ###
+To start the Evo-ROS instances on the VMs use the following command:
+
+```tmuxp load start_evo_ros.yaml```
+
+To kill the session once finished detach the tmux session (ctrl-b then d) and use the following command:
+
+```tmux kill-session -t evo-ros-workers```
+
+Ensure that no sessions are running with:
+
+```tmux ls```
+
+A Tmux cheatsheet can be found here:
+https://gist.github.com/MohamedAlaa/2961058
+
+Note that when working with many instances of Evo-ROS at once, it is often helpful to syncronize keystrokes across all panes. I have this setup on the SENS desktop bound to the ctrl-b then e (for sync on) and ctrl-b then E (for sync off). Please see the following link for more details:
+https://stackoverflow.com/questions/27400246/send-a-keyboard-shortcut-to-all-of-the-panes-for-the-current-tmux-session
+
+
+
 

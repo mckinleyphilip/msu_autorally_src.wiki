@@ -55,7 +55,35 @@ To start the EA, simply use python to run it:
 The python script will print off the IP address and port numbers being used then pause. This pause is to allow you to check these values and set up the Evo-ROS workers. To do so, follow the instructions in the starting Evo-ROS workers section. After the Evo-ROS workers are running, simply press enter to start the experiment.
 
 ### Starting Enki ###
+Note this example is to run the Autorally throttle PID executable. To run different executables, simply replace "AutoRallySpeedExecutable.py" with the desired executable file. For consistency, it is best to store these executables in the "enki_sandbox" directory. 
 
+To run Enki, be sure that the virtual environment is active then navigate to the following directory:
+
+```~/msu_autorally_src/enki_project```
+
+Use the following command to start Enki:
+
+```enki.sh enki_sandbox/AutoRallySpeedExecutable.py```
+
+Note that there are a number of command line arguments that can be used to modify the behavior of Enki. Use 
+
+```enki.sh enki_sandbox/AutoRallySpeedExecutable.py --help```
+
+For the recent work of integrating Enki and Evo-ROS, the following parameters were used:
+- num-generations = 50
+- archive-size = 50
+- population-size = 50
+- processor = evoros
+- ip-address = 35.9.26.204
+- remote-timeout = 120000
+- save-often
+- no-db
+
+The full command with the sample archive label and path filled out is shown below:
+
+```enki.sh enki_sandbox/AutoRallySpeedExecutable.py --num-generations 50 --archive-size 50 --population-size 50 --processor=evoros --ip-address=35.9.26.204 --remote-timeout=120000 --save-often --no-db --archive-path enki_logs/default_controller_10ms_final.pickle --archive-label production_run_for_default_controller_at_10ms_cap```
+
+As with running the DEAP EA, this script will cause once first ran to give the user a chance to look over the parameter settings and allow a chance to start the Evo-ROS worker instances. It is good practice to start the Enki script, let it get to the pause point, then start the Evo-ROS workers before allowing the Enki script to continue running. This has to deal with the initialization of the ZMQ sockets used to communicate between the two softwares. Running outside of this order may cause all of the individuals from the first generation to be sent to a single Evo-ROS instance, drastically increasing the overall running time. As with the DEAP EA, once the Evo-ROS workers are running, you simply have to hit enter within the terminal running the Enki script for it to continue running.
 
 
 ## Starting Evo-ROS Workers ##

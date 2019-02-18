@@ -1,5 +1,5 @@
 ## Environment Details ##
-This page is assuming that you are utilizing the MSU SENS desktop to start and manage experiments. They can be easily ran from any environment configured properly. There are 3 main software environments used:
+This page is assuming that you are utilizing the MSU SENS desktop to start and manage experiments. They can be easily run from any environment configured properly. There are 3 main software environments used:
 - Evo-ROS
 - Enki
 - Front-end (supports the DEAP EA used for the throttle PID tuning experiments)
